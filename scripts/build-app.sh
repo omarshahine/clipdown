@@ -39,6 +39,8 @@ BIN_DIR="$(swift build -c release --show-bin-path)"
 # Stage inside .build (ignored and reused), so a failed run leaves nothing in
 # temp folders.
 OUTPUT_DIR=${OUTPUT_DIR:-.build/stage}
+mkdir -p "$OUTPUT_DIR"
+OUTPUT_DIR="$(cd "$OUTPUT_DIR" && pwd -P)"
 APP="$OUTPUT_DIR/ClipDown.app"
 if [ -e "$APP" ]; then trash "$APP"; fi
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources" "$APP/Contents/Frameworks"
